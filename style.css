@@ -1,0 +1,140 @@
+/*
+  Birthday Surprise Website Styles
+  Theme: Pastel pink, lavender, gold
+  Responsive, mobile-first, smooth animations
+*/
+:root {
+  --pink: #ffd1dc;
+  --lavender: #e6e6fa;
+  --gold: #ffe066;
+  --white: #fff;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --radius: 18px;
+  --transition: 0.4s cubic-bezier(.4,0,.2,1);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Quicksand', 'Vazirmatn', Arial, sans-serif;
+  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  min-height: 100vh;
+  color: #5a3550;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+}
+#app {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+}
+.card {
+  background: var(--white);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  margin: 1.5rem 0;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 1s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+.animated-text {
+  font-size: 2.1rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, var(--pink), var(--gold), var(--lavender));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textPop 1.2s cubic-bezier(.4,0,.2,1);
+}
+@keyframes textPop {
+  0% { letter-spacing: -0.1em; opacity: 0; }
+  100% { letter-spacing: 0.03em; opacity: 1; }
+}
+.confetti {
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: 10;
+}
+.btn {
+  background: linear-gradient(90deg, var(--gold), var(--pink));
+  color: #5a3550;
+  border: none;
+  border-radius: 999px;
+  padding: 0.9em 2.2em;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.2em 0 0 0;
+  box-shadow: 0 2px 8px rgba(255,209,220,0.18);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn:hover, .btn:focus {
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+  transform: scale(1.04);
+}
+.lang-toggle {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: var(--lavender);
+  border: none;
+  border-radius: 999px;
+  padding: 0.4em 1.1em;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #5a3550;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(230,230,250,0.18);
+  transition: background var(--transition);
+  z-index: 20;
+}
+.lang-toggle:hover {
+  background: var(--gold);
+}
+.birthday-frame {
+  border: 6px solid var(--gold);
+  border-radius: 24px;
+  padding: 0.5em;
+  background: linear-gradient(135deg, var(--pink) 60%, var(--lavender) 100%);
+  position: relative;
+  display: inline-block;
+  margin: 1em 0;
+}
+.birthday-icons {
+  font-size: 2.2rem;
+  margin-bottom: 0.7em;
+}
+@media (max-width: 600px) {
+  .card { padding: 1.2rem 0.5rem; }
+  .animated-text { font-size: 1.3rem; }
+  .birthday-icons { font-size: 1.5rem; }
+}
+#camera-preview {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(255,209,220,0.18);
+  margin: 0.5em 0 1em 0;
+}
+#canvas {
+  display: none;
+}
+.thank-you {
+  font-size: 1.2rem;
+  color: #a77fc5;
+  margin-top: 1.5em;
+  animation: fadeIn 1.2s;
+}
