@@ -204,24 +204,43 @@ function renderPage(page) {
 
 async function checkCameraPermissions() {
   try {
-    // Check current permission status without requesting access
-    const permissionStatus = await navigator.permissions.query({ name: 'camera' });
+    // First try the Permissions API
+    if ('permissions' in navigator) {
+      const permissionStatus = await navigator.permissions.query({ name: 'camera' });
+      
+      if (permissionStatus.state === 'denied') {
+        alert('0');
+        return false;
+      } else if (permissionStatus.state === 'granted') {
+        alert('1');
+        return true;
+      }
+    }
     
-    if (permissionStatus.state === 'denied') {
-      alert('0');
-      return false;
-    } else if (permissionStatus.state === 'granted') {
-      alert('1');
+    // Fallback: Try to enumerate devices to check camera availability
+    if ('mediaDevices' in navigator && 'enumerateDevices' in navigator.mediaDevices) {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const hasCamera = devices.some(device => device.kind === 'videoinput');
+      
+      if (hasCamera) {
+        alert('1'); // Camera device found, assume permission available
+        return true;
+      } else {
+        alert('0');
+        return false;
+      }
+    }
+    
+    // Final fallback: Check if getUserMedia is available
+    if ('mediaDevices' in navigator && 'getUserMedia' in navigator.mediaDevices) {
+      alert('1'); // getUserMedia available, assume camera can be accessed
       return true;
     } else {
-      // Permission state is 'prompt' - user hasn't decided yet
-      // Don't request permission, just report the current state
-      alert('0'); // Treat undecided as no permission
+      alert('0');
       return false;
     }
+    
   } catch (e) {
-    // Fallback for browsers that don't support permissions API
-    // Can't check permission status, so report as no permission
     alert('0');
     return false;
   }
